@@ -15,6 +15,23 @@ Alles wat je zelf leest of beantwoordt, is in het Nederlands.
 | `commands/` | `spec.md` en `build.md` |
 | `skills/` | `grill-me`, `grilling` en `diagnosing-bugs`, uit [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, zie `THIRD_PARTY_LICENSES.md`) |
 
+## Nieuwe machine
+
+1. Clone de repo, met de SSH-host of HTTPS-verbinding die je op die machine voor `gloopernook` gebruikt:
+
+   ```bash
+   git clone git@github.com:gloopernook/claude-pipeline.git ~/dev/claude-pipeline
+   ```
+
+2. Installeer: `~/dev/claude-pipeline/sync.sh install`.
+3. Start een nieuwe Claude Code-sessie. `/spec` en `/build` zijn dan beschikbaar.
+4. Per project waarin je de pipeline gebruikt, controleer of maak de projectnotities voor deze machine (zie *Per project*):
+   - de omgeving: Node-versie, Java, Docker, en bekende valkuilen van deze machine;
+   - `.claude/launch.json` met commando's voor dit besturingssysteem (bijvoorbeeld `sh` en `./mvnw` op macOS, `cmd` en `mvnw.cmd` op Windows);
+   - `.worktreeinclude` als je in worktree-sessies werkt;
+   - `.git/info/exclude` voor wat lokaal moet blijven, zoals `CLAUDE.local.md` en `.claude/launch.json`.
+5. Doe de eerste run op een klein ticket. Problemen met de omgeving komen dan vroeg boven, en de retro laat zien wat er in de notities ontbreekt.
+
 ## Installeren en bijwerken
 
 Op macOS, of in Git Bash op Windows:
