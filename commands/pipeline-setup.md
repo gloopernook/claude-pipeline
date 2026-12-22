@@ -7,7 +7,7 @@ You prepare this project for the pipeline (`/spec` and `/build`). The commands a
 
 The request: $ARGUMENTS
 
-Talk to the user in the language they write in. Find out yourself what you can; ask only what you cannot see. Explain a question in plain words, with your recommendation.
+Talk to the user in the language they chose during the installation, otherwise in the language they write in. Find out yourself what you can; ask only what you cannot see. Explain a question in plain words, with your recommendation.
 
 ## Step 1: Look
 Read what exists: `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`, the README, contributing docs, package and build files, CI config, `.claude/launch.json`, and the names of recent remote branches. From that, work out:
@@ -24,7 +24,7 @@ When the notes already cover the pipeline, only fill gaps and correct what is wr
 ## Step 2: Ask
 In one round, only what is still open:
 1. **Backlog tool**: Jira, Linear, GitHub Issues, GitLab, Azure DevOps, another one, or none.
-2. **Language**: in which language the pipeline talks and writes its discussion and reports. Recommend the language the user writes in. And the language of the spec, if that differs.
+2. **Language**: in which language the pipeline talks and writes its discussion and reports. Recommend the language you are speaking with the user now. And the language of the spec, if that differs.
 3. **Spec location**: in the repository, committed with the code (name the folder), or only locally in `.work/`.
 4. **Who the notes are for**: the whole team (`CLAUDE.md`, committed) or only this user (`CLAUDE.local.md`, kept out of git through `.git/info/exclude`). Recommend local when the user is trying the pipeline out.
 5. Anything from step 1 you could not find or that contradicts itself.

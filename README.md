@@ -1,82 +1,82 @@
 # Claude-pipeline
 
-Een pipeline voor Claude Code: van ticket naar gereviewde code, in twee commando's.
+A pipeline for Claude Code: from ticket to reviewed code, in two commands.
 
-- **`/spec <ticket>`** (in een Opus-sessie): haalt het ticket op, maakt een branch vanaf de nieuwste basisbranch, laat de `spec-writer` de code en backends onderzoeken, neemt de bespreekpunten met je door (grilling) en schrijft na je goedkeuring de spec en het plan.
-- **`/build <ticket>`** (in een nieuwe sessie, Sonnet is genoeg): bouwt de taken uit het plan, doet een korte browsertest, test, reviewt, test alles wat gebouwd is met de hand in de browser en sluit af met een retro. In de desktop-app zet `/spec` na je goedkeuring een kaart met een startknop klaar; in een terminal start je de sessie zelf.
+- **`/spec <ticket>`** (in an Opus session): fetches the ticket, creates a branch from the latest base branch, has the `spec-writer` research the code and the backends, goes through the points to discuss with you (grilling), and writes the spec and the plan for your approval.
+- **`/build <ticket>`** (in a new session, Sonnet is enough): builds the tasks from the plan, does a short browser test, tests, reviews, tests everything that was built by hand in the browser, and closes with a retrospective. In the desktop app, `/spec` puts a card with a start button ready after your approval; in a terminal you start the session yourself.
 
-Jij beslist: over de bespreekpunten, over de spec en over elke commit.
+You decide: on the points to discuss, on the spec and on every commit.
 
-## Installeren
+## Installing
 
-Geef dit aan je agent in Claude Code:
+Give this to your agent in Claude Code:
 
-> Lees https://github.com/gloopernook/claude-pipeline/blob/main/INSTALL.md en help me met de installatie.
+> Read https://github.com/gloopernook/claude-pipeline/blob/main/INSTALL.md and help me with the installation.
 
-Je agent installeert de bestanden en stelt daarna met je je project in. Hij zoekt zelf uit hoe je project werkt en vraagt alleen wat hij niet kan zien, zoals in welke taal je wilt werken.
+Your agent first asks which language you want to use. Then it installs the files and sets up your project with you. It finds out how your project works and only asks what it cannot see.
 
-**Je backlog koppelen.** `/spec PROJ-123` werkt alleen als Claude je tickets kan lezen. Daar is een koppeling voor nodig: een connector, een MCP-server of een commandoregelprogramma zoals `gh`. Je agent kijkt wat je al hebt, helpt je met wat er ontbreekt en test het met een echt ticket. Het maakt niet uit of je Jira, Linear, GitHub Issues, Azure DevOps of iets anders gebruikt. De pipeline leest alleen en past niets aan in je backlog. Heb je geen koppeling, dan plak je de tekst van het ticket.
+**Connecting your backlog.** `/spec PROJ-123` only works when Claude can read your tickets. That takes a connection: a connector, an MCP server or a command line tool such as `gh`. Your agent looks at what you already have, helps you add what is missing and tests it with a real ticket. It does not matter whether you use Jira, Linear, GitHub Issues, Azure DevOps or something else. The pipeline only reads and changes nothing in your backlog. Without a connection you paste the text of the ticket.
 
-## De commando's
+## The commands
 
-| Commando | Wanneer |
+| Command | When |
 | --- | --- |
-| `/pipeline-setup` | Eén keer per project, en als er iets verandert |
-| `/spec <ticket>` | Aan het begin van elk ticket |
-| `/build <ticket>` | Na je goedkeuring van de spec, in een nieuwe sessie |
-| `/pipeline-improve` | Elke week of twee weken |
+| `/pipeline-setup` | Once per project, and when something changes |
+| `/spec <ticket>` | At the start of every ticket |
+| `/build <ticket>` | After you approved the spec, in a new session |
+| `/pipeline-improve` | Every one or two weeks |
 
-Begin met een klein ticket. Problemen met de omgeving komen dan vroeg boven.
+Start with a small ticket. Problems with the environment then show up early.
 
-## Retro's: niet na elke run iets veranderen
+## Retrospectives: do not change something after every run
 
-Elke `/build` sluit af met een retro: wat ging goed, wat kostte extra rondes en wat kan beter. Die voorstellen komen in `~/.claude/pipeline-retros.md`. **Je hoeft er niet meteen iets mee te doen.** Eén run zegt weinig: vaak lag het aan dat ene ticket. Pas je na elke run iets aan, dan groeien de regels en worden ze slechter gevolgd.
+Every `/build` closes with a retrospective: what went well, what cost extra rounds and what could be better. The proposals go into `~/.claude/pipeline-retros.md`. **You do not have to act on them right away.** One run says little: often it was just that ticket. If you change something after every run, the rules pile up and are followed less well.
 
-Draai daarom elke week of twee weken `/pipeline-improve`. Dat commando legt de retro's naast elkaar, zoekt wat steeds terugkomt en stelt hooguit vijf verbeteringen voor. Jij kiest welke je overneemt. Wat je afwijst, komt niet opnieuw langs zonder nieuwe reden.
+So run `/pipeline-improve` every one or two weeks. It compares the retrospectives, looks for what keeps coming back and proposes at most five improvements. You choose which ones to take. What you reject does not come back without a new reason.
 
 ## Per project
 
-De agents zijn algemeen. Alles wat per project verschilt, staat in de projectnotities van dat project: `CLAUDE.md`, of `CLAUDE.local.md` als het buiten git moet blijven. `/pipeline-setup` schrijft ze voor je. De pipeline leest daaruit:
+The agents are generic. Everything that differs per project is in the project notes of that project: `CLAUDE.md`, or `CLAUDE.local.md` when it has to stay out of git. `/pipeline-setup` writes them for you. The pipeline reads from them:
 
-- **Taal** van de gesprekken en verslagen, en van de spec
-- **Tracker** en hoe Claude die leest
-- **Bronnen om te checken** voor het onderzoek
-- **Commando's** voor lint, test en build, en hoe breed je lokaal test
-- **Git-regels**: basisbranch en branchnaam
-- **Spec en plan**: locatie, bestandsnamen en vorm
-- **De app draaien** voor de browsertest, met launch-configs in `.claude/launch.json`
-- **Omgeving per machine**: versies, Docker, bekende valkuilen
+- **Language** of the discussion and reports, and of the spec
+- **Tracker**, and how Claude reads it
+- **Sources to check** during the research
+- **Commands** for lint, test and build, and how much to test locally
+- **Git rules**: base branch and branch name
+- **Spec and plan**: location, file names and format
+- **Running the app** for the browser test, with launch configs in `.claude/launch.json`
+- **Environment per machine**: versions, Docker, known pitfalls
 
-Die notities horen niet in deze repo: ze verschillen per project en vaak per machine.
+Those notes do not belong in this repository: they differ per project and often per machine.
 
-## Bestanden in een project
+## Files in a project
 
-- `.work/<ticket>/`: werkbestanden van een run (story, status, logs, rapporten, retro). `/spec` zet die map in `.git/info/exclude`.
-- `~/.claude/pipeline-retros.md`: per run de cijfers en voorstellen. Blijft op je eigen machine.
+- `.work/<ticket>/`: the working files of a run (story, status, logs, reports, retrospective). `/spec` adds that folder to `.git/info/exclude`.
+- `~/.claude/pipeline-retros.md`: the numbers and proposals of each run. Stays on your own machine.
 
-Werk je in worktree-sessies, zet dan `CLAUDE.local.md` en `.claude/launch.json` in een `.worktreeinclude` in de root van het project, zodat ze naar elke nieuwe worktree worden gekopieerd.
+If you work in worktree sessions, put `CLAUDE.local.md` and `.claude/launch.json` in a `.worktreeinclude` in the root of the project, so they are copied to every new worktree.
 
-## Inhoud van deze repo
+## What is in this repository
 
-| Map | Wat |
+| Path | What |
 | --- | --- |
-| `agents/` | `spec-writer` (Opus high), `builder` en `tester` (Haiku high, opschalen naar Sonnet vanaf herstelronde 3), `quality-reviewer` (Opus high, twee assen: Spec en Standards), `pipeline-retro` (Opus medium) |
-| `commands/` | De vier commando's |
-| `skills/` | `grill-me`, `grilling` en `diagnosing-bugs`, uit [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, zie `THIRD_PARTY_LICENSES.md`) |
-| `sync.sh` | Houdt deze repo en `~/.claude/` gelijk |
+| `agents/` | `spec-writer` (Opus high), `builder` and `tester` (Haiku high, moving up to Sonnet from fix round 3), `quality-reviewer` (Opus high, on two axes: Spec and Standards), `pipeline-retro` (Opus medium) |
+| `commands/` | The four commands |
+| `skills/` | `grill-me`, `grilling` and `diagnosing-bugs`, from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, see `THIRD_PARTY_LICENSES.md`) |
+| `sync.sh` | Keeps this repository and `~/.claude/` in step |
 
-## Bijwerken en zelf aanpassen
+## Updating and making changes
 
-Met `sync.sh`, op macOS, Linux of in Git Bash op Windows:
+With `sync.sh`, on macOS, Linux or in Git Bash on Windows:
 
-| Commando | Wat |
+| Command | What |
 | --- | --- |
-| `./sync.sh status` | Laat zien welke bestanden verschillen |
-| `./sync.sh install` | Kopieert de repo naar `~/.claude/`. Een bestand dat afwijkt, wordt eerst bewaard in `~/.claude/.pipeline-backup/<tijdstip>/` |
-| `./sync.sh collect` | Haalt je wijzigingen uit `~/.claude/` terug naar de repo |
+| `./sync.sh status` | Shows which files differ |
+| `./sync.sh install` | Copies the repository to `~/.claude/`. A file that differs is first kept in `~/.claude/.pipeline-backup/<time>/` |
+| `./sync.sh collect` | Brings your changes in `~/.claude/` back to the repository |
 
-Een nieuwe versie haal je op met `git pull` en `./sync.sh install`. Wil je de pipeline zelf aanpassen, werk dan in een fork: anders vervangt een volgende installatie je wijzigingen.
+Get a new version with `git pull` and `./sync.sh install`. To make your own changes to the pipeline, work in a fork: otherwise the next installation replaces them.
 
-## Licentie
+## License
 
-MIT, zie `LICENSE`.
+MIT, see `LICENSE`.

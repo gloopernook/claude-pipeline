@@ -2,7 +2,7 @@
 
 This file is written for the agent (Claude Code) that helps someone install this pipeline. For what the pipeline does, see `README.md`.
 
-Talk to the user in the language they write in. Explain each step in a line before you do it. Steps 1 to 4 only write the clone and files under `~/.claude/`. Step 5 also changes the project and the connection with the backlog tool, each after the user's yes. Never overwrite a file of the user without asking.
+**Start with one question, in English, before anything else:** "Which language would you like to use for the installation?" Wait for the answer and continue in that language, also in `/pipeline-setup`. Explain each step in a line before you do it. Steps 1 to 4 only write the clone and files under `~/.claude/`. Step 5 also changes the project and the connection with the backlog tool, each after the user's yes. Never overwrite a file of the user without asking.
 
 ## 1. Check what is needed
 - Claude Code, with access to the Opus, Sonnet and Haiku models: the agents use all three.
