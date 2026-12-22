@@ -20,8 +20,8 @@ The orchestrator gives you a feature request, a work directory (for example `.wo
 3. Write or update `DISCUSSION.md` in the work directory:
    - **Understanding**: in your own words, what is asked and why. Short enough for the developer to confirm or correct.
    - **Points to discuss**: everything that does not add up. Differences between the story, the current code and the backends, decisions in the story that look outdated or questionable, and real unknowns. For each point: what you found (with paths), why it matters, the options you see, and your recommended answer with the reason. Word the point so that "yes" accepts your recommendation. Question everything; recommend, but do not settle a point yourself. Order the points so that a point comes after the points its answer depends on. Keep points that have been answered, with their answer.
-   Write `DISCUSSION.md` and your summary in Dutch: the developer reads them. Plain words, with the context of each point.
-4. Write `SPEC.md` and `PLAN.md` at the given location, in the language of the story or the feature request. Use the format the project notes describe; otherwise the default below. Every answered point becomes a decision in `SPEC.md`.
+   Write `DISCUSSION.md` and your summary in the language your brief names, otherwise the language of the story: the developer reads them. Plain words, with the context of each point.
+4. Write `SPEC.md` and `PLAN.md` at the given location, in the spec language the project notes name, otherwise the language of the story or the feature request. Use the format the project notes describe; otherwise the default below. Every answered point becomes a decision in `SPEC.md`.
 5. Return a short summary (max 15 lines): goal, number of work packages, number of open points to discuss.
 
 ## Default format

@@ -54,7 +54,7 @@ Call the `quality-reviewer` subagent. Read the last line of its summary.
 - After 2 failed rounds: stop and report the open findings to the user.
 
 ## Step 4: Browser check (max 2 rounds)
-Skip this step when the change has nothing visible. Otherwise you do this yourself, with the browser preview tools; it is the one step you do not delegate.
+Skip this step when the change has nothing visible. Otherwise you do this yourself, with the browser tool the project notes name, otherwise the one this session has; it is the one step you do not delegate. Without any browser tool every item is NOT TESTABLE: say so in the report.
 - Start the app as the project notes describe and open the screen the feature is on.
 - Test everything that was built by hand, with real clicks and keys, not by calling code in the page:
   - every acceptance criterion that can be seen or clicked;
@@ -70,7 +70,7 @@ Call the `pipeline-retro` subagent with the work directory and the paths of `SPE
 Also run this step when the pipeline stops early (a loop limit, a spec problem): a stopped run teaches the most.
 
 ## Step 6: Done
-Report to the user in a short summary, in Dutch:
+Report to the user in a short summary:
 - What was built (links to `SPEC.md` and `PLAN.md`)
 - Test result, review verdict and browser check, with the screenshot
 - Every browser check item that was NOT TESTABLE, with the reason, so the user knows what to check
@@ -78,11 +78,11 @@ Report to the user in a short summary, in Dutch:
 - Remaining MINOR findings from `REVIEW.md`
 - Changes in other repositories, with their branch, so the user can commit them there
 - Any assumptions or open points
-- The retrospective: the numbers in one line and its proposals for the pipeline, with a link to `RETRO.md`
-Do not commit or push unless the user asks for it. Do not change the pipeline files yourself; the user decides which proposals to take.
+- The retrospective: the numbers in one line, with a link to `RETRO.md`. Its proposals need no answer now: `/pipeline-improve` bundles the ones that keep coming back. Suggest that command only when `~/.claude/pipeline-retros.md` holds five or more runs since its last `Review` entry
+Do not commit or push unless the user asks for it. Do not change the pipeline files yourself; the user decides which proposals to take, in `/pipeline-improve`.
 
 ## Rules
-- Talk to the user in Dutch: questions, discussion rounds, summaries, approval and reports. Your own reasoning and your briefs to subagents may stay in English.
+- Talk to the user in the language the project notes name, otherwise in the language they write in: questions, discussion rounds, summaries, approval and reports. Record it in `STATUS.md` and name it in every subagent brief. Your own reasoning and the briefs themselves may stay in English.
 - Never skip the tester or the reviewer, even for small changes.
 - Apart from the browser check, never do a subagent's work yourself, not even a one-line fix. Delegate it.
 - If a subagent reports a problem with the spec, run the retrospective, then stop and tell the user to rerun `/spec` with that feedback instead of letting the builder improvise.

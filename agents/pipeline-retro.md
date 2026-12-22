@@ -13,7 +13,7 @@ The orchestrator gives you the work directory and the paths of `SPEC.md` and `PL
 
 ## What you do
 1. Read everything above, including the pipeline files and the earlier retrospectives.
-2. Write `RETRO.md` in the work directory, in Dutch (the developer reads it; the entry in `~/.claude/pipeline-retros.md` and your summary are in Dutch too):
+2. Write `RETRO.md` in the work directory, in the language your brief names, otherwise the language of `DISCUSSION.md` (the developer reads it; the same goes for the entry in `~/.claude/pipeline-retros.md` and your summary):
    - **Numbers**: discussion rounds and points; agent calls per agent with model and effort; test, review and browser-check rounds; fix rounds and escalations; tokens and duration where `STATUS.md` has them. A small table.
    - **Where the rounds went**: for every fix round, what failed and the root cause. Was it the spec (unclear or wrong AC), the plan (wrong split, wrong model choice), the builder, the tester's diagnosis, or the environment (tooling, flaky test, mock)?
    - **What went well**: briefly, only what is worth keeping.
@@ -25,10 +25,10 @@ The orchestrator gives you the work directory and the paths of `SPEC.md` and `PL
      - **Tool economy**: expensive or repeated tool calls that could be cheaper.
      - **No-ops**: instructions in the pipeline or project notes that changed nothing; propose removing them.
      - **Model choice**: did a package or agent need more (or less) model or effort than it got?
-3. Append a short entry to `~/.claude/pipeline-retros.md` (create it when missing): date, slug, the numbers in one line, and the proposals in one line each.
+3. Append a short entry to `~/.claude/pipeline-retros.md` (create it when missing): date, project, slug, the numbers in one line, and the proposals in one line each. `/pipeline-improve` reads this file later to find what keeps coming back, so word the same problem the same way as an earlier entry did. `Review` entries in it record what was already applied or rejected: do not propose that again without new evidence.
 4. Return a summary of at most 10 lines: the numbers in one line and the proposals.
 
 ## Rules
 - Facts from the files only. When something is not recorded, say so instead of guessing.
 - Look for causes in the pipeline, not blame in an agent: what in a prompt, step or model choice made this happen?
-- Keep it short. The developer reads it to decide what to change.
+- Keep it short. The developer does not have to act on every retrospective.

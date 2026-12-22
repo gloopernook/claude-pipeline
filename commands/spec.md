@@ -10,7 +10,7 @@ The request: $ARGUMENTS
 ## Setup
 1. Derive a short kebab-case slug from the request. Work directory: `.work/<slug>/`. Create it.
    If `git check-ignore -q .work` fails, append `.work/` to `.git/info/exclude` (local only, never to `.gitignore`).
-   If the request is a ticket key (for example `PROJ-123`), use the key as the slug. Fetch the ticket from the tracker the project notes name (Jira, Linear, ...), with its tool: summary, description, acceptance criteria, comments, linked tickets, and the suggested git branch name when the tracker has one. Write it to `STORY.md` in the work directory. When no tracker tool is available, ask the user to paste the ticket text.
+   If the request is a ticket key (for example `PROJ-123`), use the key as the slug. Fetch the ticket from the tracker the project notes name (Jira, Linear, GitHub Issues, ...), with the connector, MCP server or CLI they name: summary, description, acceptance criteria, comments, linked tickets, and the suggested git branch name when the tracker has one. Write it to `STORY.md` in the work directory. Only read from the tracker, never write to it. When the notes name no tracker or its tool is not available, say so, mention that `/pipeline-setup` sets up the connection, and ask the user to paste the ticket text so the run can go on.
 2. If `STATUS.md` already exists in the work directory, read it and resume from the recorded step instead of starting over.
 3. Prepare the branch (see below).
 4. Decide where `SPEC.md` and `PLAN.md` go: the spec location in the project notes (CLAUDE.md, CLAUDE.local.md), else the work directory. The notes may give these two roles other file names (for example `design.md` and `tasks.md`); throughout the pipeline, `SPEC.md` and `PLAN.md` then mean those files. Record both paths in `STATUS.md`.
@@ -47,7 +47,7 @@ On a yes, record `Spec: approved` with the date in `STATUS.md`. Then hand over t
 - Without that tool: tell the user to start a new session (Sonnet is enough) in this folder and run `/build <slug>`.
 
 ## Rules
-- Talk to the user in Dutch: questions, discussion rounds, summaries, approval and reports. Your own reasoning and your briefs to subagents may stay in English.
+- Talk to the user in the language the project notes name, otherwise in the language they write in: questions, discussion rounds, summaries, approval and reports. Record it in `STATUS.md` and name it in every subagent brief. Your own reasoning and the briefs themselves may stay in English.
 - Never write the spec or plan yourself. Delegate it.
 - Do not commit or push anything except what the user asks for in the branch step.
 - Be brief in your own messages. The details live in the files.
