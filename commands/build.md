@@ -16,7 +16,7 @@ Stop and tell the user to run `/spec <request>` first when any of these is missi
 2. Make sure you are on the branch `STATUS.md` records. If not: run `git status --short`, and if anything is changed or untracked, show the user what it is (the files, and per file in a few words what changed) and ask whether to stash it, commit it, or stop. Wait for the answer, never discard changes. Then switch to the branch.
 3. On a fresh build start, record in `STATUS.md` the files `git status --short` shows as already changed, so the reviewer can ignore them.
 4. If a work package touches another repository the project notes name, prepare its branch there as the notes describe, with the same check for open changes.
-5. Environment check, on a fresh build start and before the first builder: run the local test command from the project notes once for every part a package touches (for example one spec), and briefly start the launch configs the browser check will need (then stop them again). Environment problems (tool versions, a launch config that does not start, sandbox limits) must show up here, not halfway through. Write what you find, and the workaround, in `STATUS.md` and in every subagent brief. If the project notes have an environment section, follow it; if you find a new fact, report it in the final report as a proposal for those notes.
+5. Environment check, on a fresh build start and before the first builder: run the local test command from the project notes once for every part a package touches (for example one spec), and start the launch configs the browser check will need together (app and mock or backend), open the screen the feature is on and see that it connects and shows data (then stop them again). Note in `STATUS.md` which configs you used. A login the user has to do comes up here too: ask for it now. Environment problems (tool versions, a launch config that does not start, sandbox limits) must show up here, not halfway through. Write what you find, and the workaround, in `STATUS.md` and in every subagent brief. If the project notes have an environment section, follow it; if you find a new fact, report it in the final report as a proposal for those notes.
 6. Keep `STATUS.md` up to date after every step: current step, loop counters (fix, test, review and browser rounds), last result. Update the counters from the run log after every round, so the two never disagree.
 7. Add to the run log in `STATUS.md`, one line per event: every subagent call (agent, model, effort, purpose, result, and tokens and duration), every loop round with its outcome, and every escalation. Take tokens and duration from the `usage` block (`subagent_tokens`, `duration_ms`) in the completion notification of each Agent call, and write them in the log line when the notification arrives. Only when that block is really absent, or you did not pass a model, write `not reported` (or `default`), never leave it out.
 
@@ -28,6 +28,10 @@ Call the `builder` subagent for each work package in `PLAN.md`.
 - Otherwise: one at a time, in the order the plan gives.
 - Give each builder its package id and the file list from the plan.
 - Start each builder with the model and effort the plan gives for its package (Agent `model` and `effort`). Without one: Haiku, effort high.
+
+## Step 1b: Browser smoke test
+Skip this step when the change has nothing visible. Otherwise do it yourself as soon as the last package with something visible is built, before the tester and the reviewer: start the app, open the screen, and walk through the main path plus everything the spec or a builder calls a risk or unverified in a real browser. Keep it short; step 4 is the full check.
+Write it in `BROWSER-CHECK.md` under "Smoke test". Something wrong -> call `builder` with `BROWSER-CHECK.md` (it counts as a fix round) and look again at what failed, then go on to step 2.
 
 ## Escalation for fixes
 Count every builder call that fixes a report (test, review or browser check) in `STATUS.md`, over the whole build. The builder and the tester that follows it escalate together:
@@ -52,8 +56,13 @@ Call the `quality-reviewer` subagent. Read the last line of its summary.
 ## Step 4: Browser check (max 2 rounds)
 Skip this step when the change has nothing visible. Otherwise you do this yourself, with the browser preview tools; it is the one step you do not delegate.
 - Start the app as the project notes describe and open the screen the feature is on.
-- Walk through every acceptance criterion that can be seen or clicked. Check the browser console for errors.
-- Write `BROWSER-CHECK.md` in the work directory: per AC what you did and what you saw, plus a screenshot of the result.
+- Test everything that was built by hand, with real clicks and keys, not by calling code in the page:
+  - every acceptance criterion that can be seen or clicked;
+  - every test scenario in `STORY.md`;
+  - the edge cases: empty, long and invalid input, fast typing, keyboard only, and the states the spec names (disabled, read-only, error);
+  - existing screens or components that use shared code this change touched.
+- Check the browser console for errors.
+- Write `BROWSER-CHECK.md` in the work directory: one row per item with what you did, what you saw, and the result: OK, FAILED, or NOT TESTABLE with the reason. Leave no item out. A unit test that covers it is no reason to skip an item that can be tested in the browser. Add a screenshot of the result.
 - Something wrong -> call `builder` with `BROWSER-CHECK.md`, then `tester` and `quality-reviewer` again, then check again. After 2 failed rounds: stop and report.
 
 ## Step 5: Retrospective
@@ -64,6 +73,7 @@ Also run this step when the pipeline stops early (a loop limit, a spec problem):
 Report to the user in a short summary, in Dutch:
 - What was built (links to `SPEC.md` and `PLAN.md`)
 - Test result, review verdict and browser check, with the screenshot
+- Every browser check item that was NOT TESTABLE, with the reason, so the user knows what to check
 - Which packages needed escalation to Sonnet
 - Remaining MINOR findings from `REVIEW.md`
 - Changes in other repositories, with their branch, so the user can commit them there

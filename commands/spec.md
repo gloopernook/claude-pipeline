@@ -42,7 +42,9 @@ Write every answer into `DISCUSSION.md`, under its point. Then call spec-writer 
 
 ## Step 3: Approval
 Show the user a short summary: goal, acceptance criteria, work packages, with links to `SPEC.md` and `PLAN.md`. Ask for approval and wait. Apply requested changes by calling spec-writer again.
-On a yes, record `Spec: approved` with the date in `STATUS.md`. Then tell the user to start a new session (Sonnet is enough) in this folder and run `/build <slug>`.
+On a yes, record `Spec: approved` with the date in `STATUS.md`. Then hand over to `/build`, which always runs in a new session:
+- With the `start_session` tool (desktop app; load it with ToolSearch when it is deferred): put a card with a start button ready. Call it once with `initiation` "own_initiative", `context` "fresh", `use_worktree` false (`.work/` and the uncommitted spec exist only in this checkout) and `model` the latest Sonnet. The prompt is `/build <slug>`, plus one line: invoke the `build` skill when the command does not load by itself. The background is short: the spec is approved, and the absolute path of `STATUS.md`, which holds the rest. Do not repeat the spec or the decisions. The user starts it; never start it yourself.
+- Without that tool: tell the user to start a new session (Sonnet is enough) in this folder and run `/build <slug>`.
 
 ## Rules
 - Talk to the user in Dutch: questions, discussion rounds, summaries, approval and reports. Your own reasoning and your briefs to subagents may stay in English.

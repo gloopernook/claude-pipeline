@@ -3,7 +3,7 @@
 Een pipeline voor Claude Code: van ticket naar gereviewde code, in twee commando's.
 
 - **`/spec <ticket>`** (in een Opus-sessie): haalt het ticket op, maakt een branch vanaf de nieuwste basisbranch, laat de `spec-writer` de code en backends onderzoeken, neemt de bespreekpunten met je door (grilling) en schrijft na je goedkeuring de spec en het plan.
-- **`/build <ticket>`** (in een nieuwe sessie, Sonnet is genoeg): bouwt de taken uit het plan, test, reviewt, doet een browsercheck en sluit af met een retro.
+- **`/build <ticket>`** (in een nieuwe sessie, Sonnet is genoeg): bouwt de taken uit het plan, doet een korte browsertest, test, reviewt, test alles wat gebouwd is met de hand in de browser en sluit af met een retro. In de desktop-app zet `/spec` na je goedkeuring een kaart met een startknop klaar; in een terminal start je de sessie zelf.
 
 Alles wat je zelf leest of beantwoordt, is in het Nederlands.
 
